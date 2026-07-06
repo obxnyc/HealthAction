@@ -25,7 +25,7 @@ struct RootView: View {
         async let steps = health.todaySteps()
         async let weight = health.latestWeight()
         let (s, w) = await (steps, weight)
-        store.healthSyncEnabled = health.didReceiveData
+        store.healthSyncEnabled = await health.didReceiveData
         store.applyHealth(weight: w, steps: s)
     }
 }
